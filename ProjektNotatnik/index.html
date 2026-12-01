@@ -11,13 +11,42 @@
   crossorigin="anonymous"></script>
   <script>
     $(function(){
+        $("#zapisz").click(function(){
+            let tytul = $("#tytul").val().trim()
+            let tresc = $("#tresc").val().trim()
+            let kategoria = $("#kategoria").val()
 
+            if(tytul === "" || tresc === ""){
+                $("#info").text("Tytuł i treść nie mogą być puste!").css("color","red")
 
-    });
+            } else if(tytul.length > 40){
+                $("#info").text("Tytuł może mieć maksymalnie 40 znaków!").css("color","red")
+
+            } else {
+                $("#info").text("Zapisano notatkę!").css("color","green")
+
+                let notatka = $('<div class="kafelek"><h4 class="tytulNotatki"></h4><span class="badge bg-dark kategoriaNotatki"></span><p class="trescNotatki mt-2"></p></div>')
+
+                notatka.find(".tytulNotatki").text(tytul)
+                notatka.find(".kategoriaNotatki").text(kategoria)
+                notatka.find(".trescNotatki").text(tresc)
+
+                $("#listaNotatek").append(notatka)
+
+                $("#tytul").val("")
+                $("#tresc").val("")
+            }
+        })
+    })
   </script>
   <style>
     body {
       background-color: #f0f0f0;
+    }
+    .kafelek {
+      background-color: white;
+      padding: 10px;
+      margin-bottom: 10px;
     }
   </style>
 </head>
@@ -26,8 +55,26 @@
   <div class="container mt-4">
     <h1>Notatnik z wyszukiwarką</h1>
 
+    <div class="card p-3 mb-3">
+      <label for="tytul" class="form-label">Tytuł</label>
+      <input type="text" id="tytul" class="form-control">
+
+      <label for="tresc" class="form-label mt-2">Treść</label>
+      <textarea id="tresc" class="form-control"></textarea>
+
+      <label for="kategoria" class="form-label mt-2">Kategoria</label>
+
+      <select id="kategoria" class="form-select">
+        <option value="szkola">szkoła</option>
+        <option value="dom">dom</option>
+        <option value="praca">praca</option>
+      </select>
+
+      <p id="info" class="mt-2"></p>
+      <button id="zapisz" class="btn btn-primary">Zapisz</button>
+    </div>
+
     <div id="listaNotatek"></div>
   </div>
-
 </body>
 </html>
