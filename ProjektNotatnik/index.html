@@ -11,6 +11,20 @@
   crossorigin="anonymous"></script>
   <script>
     $(function(){
+        $("#tytul").on("input", function(){
+            let liczbaZnakow = $(this).val().length
+            $("#licznik").text(liczbaZnakow + " / 40")
+
+            if(liczbaZnakow > 40){
+                $("#licznik").css("color","red")
+                $("#zapisz").prop("disabled", true)
+
+            } else {
+                $("#licznik").css("color","black")
+                $("#zapisz").prop("disabled", false)
+            }
+        })
+
         $("#zapisz").click(function(){
             let tytul = $("#tytul").val().trim()
             let tresc = $("#tresc").val().trim()
@@ -35,6 +49,7 @@
 
                 $("#tytul").val("")
                 $("#tresc").val("")
+                $("#tytul").trigger("input")
             }
         })
     })
@@ -58,6 +73,7 @@
     <div class="card p-3 mb-3">
       <label for="tytul" class="form-label">Tytuł</label>
       <input type="text" id="tytul" class="form-control">
+      <p id="licznik">0 / 40</p>
 
       <label for="tresc" class="form-label mt-2">Treść</label>
       <textarea id="tresc" class="form-control"></textarea>
