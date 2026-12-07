@@ -15,13 +15,15 @@
 
         function filtruj(){
             let szukane = $("#szukaj").val().toLowerCase()
+            let wybranaKategoria = $("#filtr").val()
 
             $(".kafelek").each(function(){
                 let tytul = $(this).find(".tytulNotatki").text().toLowerCase()
                 let tresc = $(this).find(".trescNotatki").text().toLowerCase()
                 let pasujeTekst = tytul.includes(szukane) || tresc.includes(szukane)
+                let pasujeKategoria = wybranaKategoria === "wszystkie" || $(this).hasClass(wybranaKategoria)
 
-                if(pasujeTekst){
+                if(pasujeTekst && pasujeKategoria){
                     $(this).show()
 
                 } else {
@@ -102,6 +104,10 @@
         $("#szukaj").on("input", function(){
             filtruj()
         })
+
+        $("#filtr").change(function(){
+            filtruj()
+        })
     })
   </script>
   <style>
@@ -154,6 +160,12 @@
     </div>
 
     <input type="text" id="szukaj" class="form-control mb-2" placeholder="Szukaj notatki...">
+    <select id="filtr" class="form-select mb-2">
+      <option value="wszystkie">wszystkie kategorie</option>
+      <option value="szkola">szkoła</option>
+      <option value="dom">dom</option>
+      <option value="praca">praca</option>
+    </select>
 
     <div id="listaNotatek"></div>
   </div>
