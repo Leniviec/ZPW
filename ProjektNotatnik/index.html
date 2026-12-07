@@ -39,11 +39,16 @@
             } else {
                 $("#info").text("Zapisano notatkę!").css("color","green")
 
-                let notatka = $('<div class="kafelek"><h4 class="tytulNotatki"></h4><span class="badge bg-dark kategoriaNotatki"></span><p class="trescNotatki mt-2"></p></div>')
+                let notatka = $('<div class="kafelek"><h4 class="tytulNotatki"></h4><span class="badge bg-dark kategoriaNotatki"></span><p class="trescNotatki mt-2"></p><button class="btn btn-warning btn-sm edytuj">Edytuj</button> <button class="btn btn-danger btn-sm usun">Usuń</button></div>')
 
                 notatka.find(".tytulNotatki").text(tytul)
                 notatka.find(".kategoriaNotatki").text(kategoria)
                 notatka.find(".trescNotatki").text(tresc)
+                notatka.addClass(kategoria)
+
+                notatka.find(".usun").click(function(){
+                    notatka.remove()
+                })
 
                 $("#listaNotatek").append(notatka)
 
@@ -59,9 +64,22 @@
       background-color: #f0f0f0;
     }
     .kafelek {
-      background-color: white;
+      display: inline-block;
+      vertical-align: top;
+      width: 250px;
+      margin: 10px;
       padding: 10px;
-      margin-bottom: 10px;
+      border-radius: 10px;
+      background-color: white;
+    }
+    .szkola {
+      background-color: lightblue;
+    }
+    .dom {
+      background-color: lightgreen;
+    }
+    .praca {
+      background-color: #ffd27f;
     }
   </style>
 </head>
