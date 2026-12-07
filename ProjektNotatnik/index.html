@@ -11,6 +11,8 @@
   crossorigin="anonymous"></script>
   <script>
     $(function(){
+        let edytowana = null
+
         $("#tytul").on("input", function(){
             let liczbaZnakow = $(this).val().length
             $("#licznik").text(liczbaZnakow + " / 40")
@@ -39,18 +41,38 @@
             } else {
                 $("#info").text("Zapisano notatkę!").css("color","green")
 
-                let notatka = $('<div class="kafelek"><h4 class="tytulNotatki"></h4><span class="badge bg-dark kategoriaNotatki"></span><p class="trescNotatki mt-2"></p><button class="btn btn-warning btn-sm edytuj">Edytuj</button> <button class="btn btn-danger btn-sm usun">Usuń</button></div>')
+                if(edytowana === null){
+                    let notatka = $('<div class="kafelek"><h4 class="tytulNotatki"></h4><span class="badge bg-dark kategoriaNotatki"></span><p class="trescNotatki mt-2"></p><button class="btn btn-warning btn-sm edytuj">Edytuj</button> <button class="btn btn-danger btn-sm usun">Usuń</button></div>')
 
-                notatka.find(".tytulNotatki").text(tytul)
-                notatka.find(".kategoriaNotatki").text(kategoria)
-                notatka.find(".trescNotatki").text(tresc)
-                notatka.addClass(kategoria)
+                    notatka.find(".tytulNotatki").text(tytul)
+                    notatka.find(".kategoriaNotatki").text(kategoria)
+                    notatka.find(".trescNotatki").text(tresc)
+                    notatka.addClass(kategoria)
 
-                notatka.find(".usun").click(function(){
-                    notatka.remove()
-                })
+                    notatka.find(".usun").click(function(){
+                        if(edytowana === notatka){
+                            edytowana = null
+                        }
+                        notatka.remove()
+                    })
 
-                $("#listaNotatek").append(notatka)
+                    notatka.find(".edytuj").click(function(){
+                        edytowana = notatka
+                        $("#tytul").val(notatka.find(".tytulNotatki").text())
+                        $("#tresc").val(notatka.find(".trescNotatki").text())
+                        $("#kategoria").val(notatka.find(".kategoriaNotatki").text())
+                        $("#tytul").trigger("input")
+                        $("#info").text("Edytujesz notatkę").css("color","blue")
+                    })
+
+                    $("#listaNotatek").append(notatka)
+                } else {
+                    edytowana.find(".tytulNotatki").text(tytul)
+                    edytowana.find(".kategoriaNotatki").text(kategoria)
+                    edytowana.find(".trescNotatki").text(tresc)
+                    edytowana.removeClass("szkola dom praca").addClass(kategoria)
+                    edytowana = null
+                }
 
                 $("#tytul").val("")
                 $("#tresc").val("")
