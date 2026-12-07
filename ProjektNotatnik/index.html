@@ -16,6 +16,7 @@
         function filtruj(){
             let szukane = $("#szukaj").val().toLowerCase()
             let wybranaKategoria = $("#filtr").val()
+            let znalezione = 0
 
             $(".kafelek").each(function(){
                 let tytul = $(this).find(".tytulNotatki").text().toLowerCase()
@@ -25,11 +26,14 @@
 
                 if(pasujeTekst && pasujeKategoria){
                     $(this).show()
+                    znalezione++
 
                 } else {
                     $(this).hide()
                 }
             })
+
+            $("#znaleziono").text("Znaleziono: " + znalezione + " z " + $(".kafelek").length + " notatek")
         }
 
         $("#tytul").on("input", function(){
@@ -166,6 +170,7 @@
       <option value="dom">dom</option>
       <option value="praca">praca</option>
     </select>
+    <p id="znaleziono">Znaleziono: 0 z 0 notatek</p>
 
     <div id="listaNotatek"></div>
   </div>
