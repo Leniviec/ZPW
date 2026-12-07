@@ -13,6 +13,23 @@
     $(function(){
         let edytowana = null
 
+        function filtruj(){
+            let szukane = $("#szukaj").val().toLowerCase()
+
+            $(".kafelek").each(function(){
+                let tytul = $(this).find(".tytulNotatki").text().toLowerCase()
+                let tresc = $(this).find(".trescNotatki").text().toLowerCase()
+                let pasujeTekst = tytul.includes(szukane) || tresc.includes(szukane)
+
+                if(pasujeTekst){
+                    $(this).show()
+
+                } else {
+                    $(this).hide()
+                }
+            })
+        }
+
         $("#tytul").on("input", function(){
             let liczbaZnakow = $(this).val().length
             $("#licznik").text(liczbaZnakow + " / 40")
@@ -54,6 +71,7 @@
                             edytowana = null
                         }
                         notatka.remove()
+                        filtruj()
                     })
 
                     notatka.find(".edytuj").click(function(){
@@ -77,7 +95,12 @@
                 $("#tytul").val("")
                 $("#tresc").val("")
                 $("#tytul").trigger("input")
+                filtruj()
             }
+        })
+
+        $("#szukaj").on("input", function(){
+            filtruj()
         })
     })
   </script>
@@ -129,6 +152,8 @@
       <p id="info" class="mt-2"></p>
       <button id="zapisz" class="btn btn-primary">Zapisz</button>
     </div>
+
+    <input type="text" id="szukaj" class="form-control mb-2" placeholder="Szukaj notatki...">
 
     <div id="listaNotatek"></div>
   </div>
